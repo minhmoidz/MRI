@@ -1,0 +1,10 @@
+[
+    {
+        "image": [
+            "/kaggle/working/real_brain.nii.gz"
+        ],
+        "pred_report": "The left cerebellum shows a low signal intensity on ADC sequences, with no observed displacement of midline structures. The brainstem shows scattered abnormal signal intensity on ADC sequences, with no shift of midline structures.  ",
+        "ab_mask": "/kaggle/working/output_results/real_brain_ab.nii.gz",
+        "ana_mask": "/kaggle/working/output_results/real_brain_ana.nii.gz"
+    }
+]

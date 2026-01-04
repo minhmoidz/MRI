@@ -1,0 +1,20 @@
+# Ignore Model Weights (Heavy files)
+checkpoints/
+*.model
+*.model.pkl
+*.pth
+*.nii.gz
+
+# Ignore Data & Results
+data/
+results/
+visualizations/
+temp/
+raw_data/
+
+# Ignore System/Cache files
+__pycache__/
+*.pyc
+.ipynb_checkpoints/
+.DS_Store
+.git/

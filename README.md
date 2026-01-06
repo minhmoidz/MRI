@@ -1,35 +1,6 @@
-<!-- <h1><img src="figure/logo.png" alt="logo" style="height:65px; vertical-align: middle;margin-bottom: -10px;"> RaTEScore</h1> -->
-<h1> AutoRG-Brain</h1>
-
-The official codes for "AutoRG-Brain: Grounded Report Generation for Brain MRI".
-
-<div style='display:flex; gap: 0.25rem; '>
-<!-- <a href='https://angelakeke.github.io/RaTEScore/'><img src='https://img.shields.io/badge/website-URL-blueviolet'></a> -->
-<a href='https://huggingface.co/JiayuLei/AutoRG_Brain'><img src='https://img.shields.io/badge/AutoRG_Brain-Model-blue'></a>
-<a href='https://huggingface.co/datasets/JiayuLei/RadGenome-Brain_MRI'><img src='https://img.shields.io/badge/AutoRG_Brain-Dataset-green'></a>
-<!-- <a href='https://arxiv.org/pdf/2406.16845'><img src='https://img.shields.io/badge/Paper-PDF-red'></a> -->
-</div>
-
-## Introduction
-In this paper, we aim to develop an open-source, comprehensive image interpretation model for brain MRI. In general, we present the contribution from the following aspects: 
-1. **Grounded Report Generation dataset.** We curate a dataset for grounded report generation, termed as RadGenome-Brain MRI, which
-encompasses 3,408 multi-modal scans, reports, and ground truth anomaly segmentation masks, covering 5 disease types and 6 MRI modalities, that enables the grounded report generation training and validation on brain MRI.
-2. **System Design.** we build up the first regional brain MRI report generation system, termed AutoRG-Brain (Automatic grounded Report Generation for Brain MRI), enabling automatic anomaly ROI generation or human interaction by inputting visual masks and generating well-organized reports to describe observations for each suspicious abnormal region.
-3. **System Evaluation.** Our proposed system excels in brain anomaly and structure segmentation and achieves state-of-the-art report generation ability at both global and regional levels in both auto-metrics and human evaluation. In real clinical settings, AutoRG-Brain has demonstrated its potential to assist radiologists by integrating seamlessly into their daily workflows. This integration enables AI-powered junior radiologists to produce reports comparable in quality to senior radiologists, thereby significantly enhancing overall healthcare quality. 
-
-![](./assets/system_overview.png)
 
 
 ## Model Inference
-
-Download our **Segmentation module**, we default to use our [AutoRG_Brain_SEG](https://huggingface.co/JiayuLei/AutoRG_Brain/tree/main) which is pre-trained on :
-- Our in-house clinical dataset ;
-- Public brain anomaly segmentation datasets datasets: [ATLAS](https://fcon_1000.projects.nitrc.org/indi/retro/atlas.html), [BraTS2021](https://www.med.upenn.edu/cbica/brats2021/), [BraTS-MEN](https://www.synapse.org/Synapse:syn51156910/wiki/622353), [BraTS-MET](https://www.synapse.org/Synapse:syn51156910/wiki/622553), [BraTS-PED](https://www.synapse.org/Synapse:syn51156910/wiki/622461), [BraTS-SSA](https://www.synapse.org/Synapse:syn51156910/wiki/622556), [ISLES2022](https://www.isles-challenge.org/), [WMH](https://wmh.isi.uu.nl/) ;
-- Public brain structure segmentation dataset: [Hammers-n30r95](http://brain-development.org/brain-atlases/).
-
-Download our **Report Generation module**, we have two versions:
-- [AutoRG_Brain_RGv1](https://huggingface.co/JiayuLei/AutoRG_Brain/tree/main/RG_v1). This model is pre-trained on our in-house clinical dataset and our released [RadGenome_Brain_MRI](https://huggingface.co/datasets/JiayuLei/RadGenome-Brain_MRI) dataset. 
-- [AutoRG_Brain_RGv2](https://huggingface.co/JiayuLei/AutoRG_Brain/tree/main/RG_v2). This model is pre-trained on our released [RadGenome_Brain_MRI](https://huggingface.co/datasets/JiayuLei/RadGenome-Brain_MRI) dataset.
 
 First prepare a test_file.json which lists information of all the testing images (nifti format please). Note that, 
 - You should specify the image modality for each input image (T1WI, T2WI, T2FLAIR, DWI).
@@ -362,16 +333,3 @@ python train_llm.py 3d_fullres nnUNetTrainerV2 002 0 --dataset six --size 4 --bu
 </table>
 
 
-
-## Contact
-If you have any questions, please feel free to contact misslei@mail.ustc.edu.cn.
-
-<!-- ## Citation
-```bibtex
-@article{zhao2024ratescore,
-  title={RaTEScore: A Metric for Radiology Report Generation},
-  author={Zhao, Weike and Wu, Chaoyi and Zhang, Xiaoman and Zhang, Ya and Wang, Yanfeng and Xie, Weidi},
-  journal={arXiv preprint arXiv:2406.16845},
-  year={2024}
-}
-``` -->
